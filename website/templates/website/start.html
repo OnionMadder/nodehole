@@ -1,0 +1,137 @@
+{% extends "website/base.html" %}
+
+{% block title %}About | Mad Sundar LLC{% endblock %}
+
+{% block content %}
+<main id="main" class="wrap" role="main">
+
+  <section class="hero" aria-label="Kickoff">
+    <h1>Start Your Project</h1>
+    <p class="muted">Tell me about your business, timeline, and goals. I&apos;ll reply with a simple plan and upfront pricing.</p>
+    <div class="badges" aria-label="What you get">
+      <span class="badge">Local SEO (Tempe)</span>
+      <span class="badge">Mobile-First</span>
+      <span class="badge">Speed & Core Vitals</span>
+      <span class="badge">Accessibility</span>
+      <span class="badge">Google Business Setup</span>
+      <span class="badge">Analytics</span>
+    </div>
+  </section>
+
+  <section class="two-col" aria-label="Intake">
+
+    <article class="card" role="region" aria-labelledby="intake-title">
+      <h3 id="intake-title">Project Intake Form</h3>
+
+      <form id="project-form" name="project-start" autocomplete="on" novalidate>
+        <div class="row two">
+          <div>
+            <label for="name">Your Name *</label>
+            <input id="name" name="name" type="text" placeholder="Jane Doe" required>
+          </div>
+          <div>
+            <label for="email">Email *</label>
+            <input id="email" name="email" type="email" placeholder="you@example.com" required>
+          </div>
+        </div>
+
+        <div class="row two">
+          <div>
+            <label for="phone">Phone (optional)</label>
+            <input id="phone" name="phone" type="tel" placeholder="(603) 892-8666">
+          </div>
+          <div>
+            <label for="business">Business / Organization</label>
+            <input id="business" name="business" type="text" placeholder="Janie's Babies">
+          </div>
+        </div>
+
+        <div class="row two">
+          <div>
+            <label for="url">Current Website (if any)</label>
+            <input id="url" name="url" type="url" placeholder="https://example.com">
+          </div>
+          <div>
+            <label for="location">City / Service Area</label>
+            <input id="location" name="location" type="text" placeholder="Tempe, AZ">
+          </div>
+        </div>
+
+        <div class="row">
+          <label>What do you need? (select all that apply)</label>
+          <div class="pillcheck" role="group" aria-label="Services needed">
+            <label><input type="checkbox" name="needs" value="new-site"> New Website</label>
+            <label><input type="checkbox" name="needs" value="redesign"> Redesign</label>
+            <label><input type="checkbox" name="needs" value="local-seo"> Local SEO</label>
+            <label><input type="checkbox" name="needs" value="menus-booking"> Menus / Booking</label>
+            <label><input type="checkbox" name="needs" value="online-ordering"> Online Ordering</label>
+            <label><input type="checkbox" name="needs" value="analytics"> Analytics & Tracking</label>
+            <label><input type="checkbox" name="needs" value="accessibility"> Accessibility (WCAG)</label>
+          </div>
+        </div>
+
+        <div class="row two">
+          <div>
+            <label for="budget">Budget Range</label>
+            <select id="budget" name="budget">
+              <option value="" selected disabled>Select one</option>
+              <option value="under-1k">Under $1,000 (landing / one-pager)</option>
+              <option value="1-3k">$1,000 - $3,000 (small business site)</option>
+              <option value="3-6k">$3,000 - $6,000 (custom features)</option>
+              <option value="6k-plus">$6,000+ (complex / integrations)</option>
+            </select>
+          </div>
+          <div>
+            <label for="timeline">Timeline</label>
+            <select id="timeline" name="timeline">
+              <option value="" selected disabled>Select one</option>
+              <option value="rush">ASAP / Rush (2-3 weeks)</option>
+              <option value="standard">Standard (4-8 weeks)</option>
+              <option value="flexible">Flexible</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="row">
+          <label for="goals">Top goals (what does “success” look like?) *</label>
+          <textarea id="goals" name="goals" placeholder="e.g., show up for 'fried catfish Tempe', add online ordering, look great on phones" required></textarea>
+        </div>
+
+        <div class="row">
+          <label>Content readiness</label>
+          <div class="inline" role="group" aria-label="Content status">
+            <label><input type="radio" name="content" value="have-content"> I have content/images ready</label>
+            <label><input type="radio" name="content" value="need-help"> I need help writing content</label>
+            <label><input type="radio" name="content" value="mixed"> A mix of both</label>
+          </div>
+          <p class="help">If you have a brief, menu, or logo, you can attach it below.</p>
+        </div>
+
+        <div class="row">
+          <label for="file">Attach files (optional)</label>
+          <input id="file" name="file" type="file" accept=".pdf,.doc,.docx,.png,.jpg,.jpeg,.webp">
+        </div>
+
+        <div class="row">
+          <label class="inline">
+            <input type="checkbox" id="consent" name="consent" required>
+            I agree to be contacted about this request and understand this is not a binding agreement.
+          </label>
+        </div>
+
+        <div class="row inline" style="justify-content:space-between; align-items:center; margin-top:6px">
+          <button class="btn primary" type="submit" aria-label="Submit project details">Send Request</button>
+          <span class="muted-small">Prefer email? <a href="mailto:contact@madsundar.com">contact@madsundar.com</a></span>
+        </div>
+
+        <div id="success" class="success" role="status" aria-live="polite" style="margin-top:14px">
+          Thanks — your request was received. I&apos;ll get back to you shortly with next steps and pricing.
+        </div>
+      </form>
+      <noscript>
+        <p class="help">JavaScript is off. You can email your details to <a href="mailto:contact@madsundar.com">contact@madsundar.com</a>.</p>
+      </noscript>
+    </article>
+
+  </section>
+{% endblock %}

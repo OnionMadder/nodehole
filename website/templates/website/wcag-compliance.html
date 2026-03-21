@@ -1,0 +1,71 @@
+{% extends "website/base.html" %}
+
+{% block title %}About | Mad Sundar LLC{% endblock %}
+
+{% block content %}
+<main id="main" class="wrap" role="main">
+
+  <section class="hero" aria-label="Accessibility Overview">
+    <h1>Compliance isn't a feature. <br>It's the infrastructure.</h1>
+    <p class="hero-lead">
+      I build websites that everyone can use. Web Content Accessibility Guidelines (WCAG) 
+      are the global standard for ensuring digital spaces are perceivable, operable, 
+      understandable, and robust.
+    </p>
+  </section>
+
+  <section id="what-is-wcag" class="grid">
+    <article class="card">
+      <h3>What is WCAG?</h3>
+      <p>
+        WCAG (Web Content Accessibility Guidelines) is a technical standard developed 
+        by the W3C. It ensures that people with disabilities—including visual, 
+        auditory, physical, and cognitive impairments—can navigate the web 
+        without barriers.
+      </p>
+    </article>
+
+    <article class="card">
+      <h3>Why It Matters</h3>
+      <p>
+        Beyond being the right thing to do, it's a business necessity. An accessible 
+        site reaches 100% of your potential audience, improves SEO rankings, and 
+        ensures your brand works for everyone, regardless of how they interact 
+        with a screen.
+      </p>
+    </article>
+  </section>
+
+  <section class="content-section">
+    <h2>Keeping Clients Safe</h2>
+    <p>
+      For small businesses and organizations, accessibility is a massive <strong>legal safeguard</strong>. 
+      In recent years, ADA (Americans with Disabilities Act) Title III lawsuits regarding 
+      inaccessible websites have spiked. 
+    </p>
+    <p>
+      By building to WCAG 2.1 or 2.2 standards from day one, I protect your business 
+      from litigation while ensuring your digital presence is inclusive and future-proof.
+    </p>
+  </section>
+
+  <section class="grid" aria-label="My Role">
+    <article class="card" style="grid-column: 1 / -1;">
+      <h3>My Role in the Process</h3>
+      <p>
+        I don't just "check boxes" at the end of a project. Accessibility is baked into 
+        the code from the first line:
+      </p>
+      <ul style="color: var(--muted); margin-top: 1rem;">
+        <li><strong>Semantic HTML:</strong> Using the correct tags so screen readers understand the page structure.</li>
+        <li><strong>Keyboard Navigation:</strong> Ensuring every link and button is reachable without a mouse.</li>
+        <li><strong>Color Contrast:</strong> Verifying all text meets high-contrast ratios for visual clarity.</li>
+        <li><strong>Aria Labeling:</strong> Providing descriptive context for interactive elements and images.</li>
+      </ul>
+      <p style="margin-top: 1.5rem;">
+        The result is a site that is <strong>fast, clean, and unique</strong>, without 
+        sacrificing usability for aesthetic.
+      </p>
+    </article>
+  </section>
+{% endblock %}

@@ -1,0 +1,118 @@
+{% extends "website/base.html" %}
+
+{% block title %}About | Mad Sundar LLC{% endblock %}
+
+{% block content %}
+<main id="main" class="wrap" role="main">
+
+  <section class="wrap hero auth-hero" aria-labelledby="request-title">
+    <h1 id="request-title">Request Access</h1>
+    <p class="muted">Fill out this short form to request access to the restricted area. We’ll review and notify you by email.</p>
+    <div class="badges">
+      <span class="badge">Turnaround: 1-3 business days</span>
+      <span class="badge">Status updates by email</span>
+      <span class="badge">All requests logged</span>
+    </div>
+  </section>
+
+  <section class="wrap grid" aria-label="Request form">
+
+    <form class="card" id="access-request" action="https://madsundar.com/squirrels/request/submit/" method="post" novalidate>
+      <h3>Your Details</h3>
+
+      <div class="field">
+        <label for="full-name">Full Name</label>
+        <input id="full-name" name="full_name" type="text" class="input" placeholder="Jane Doe" required/>
+      </div>
+
+      <div class="field">
+        <label for="email">Email</label>
+        <input id="email" name="email" type="email" class="input" placeholder="you@example.com" required/>
+      </div>
+
+      <div class="field">
+        <label for="org">Organization (optional)</label>
+        <input id="org" name="organization" type="text" class="input" placeholder="Agency/Firm/Affiliation"/>
+      </div>
+
+      <div class="field">
+        <label for="role">Role / Capacity</label>
+        <input id="role" name="role" type="text" class="input" placeholder="e.g., Attorney, Researcher, Press"/>
+      </div>
+
+      <h3 style="margin-top:16px;">Access Details</h3>
+
+      <div class="field">
+        <label for="area">Requested Area</label>
+        <select id="area" name="area" class="input" required>
+          <option value="" selected disabled>Choose one…</option>
+          <option value="case-files">Restricted Case Files</option>
+          <option value="workroom">Workroom/Drafts</option>
+          <option value="media">Source Media</option>
+          <option value="ops">Operations Portal</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="reason">Reason for Access</label>
+        <textarea id="reason" name="reason" class="input" rows="4" placeholder="Briefly explain your need and scope of use" required></textarea>
+      </div>
+
+      <div class="inline">
+        <div class="field" style="width:100%;">
+          <label for="urgency">Urgency</label>
+          <select id="urgency" name="urgency" class="input" required>
+            <option value="standard" selected>Standard (1-3 business days)</option>
+            <option value="expedited">Expedited (document deadline)</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="field" style="margin-top:8px;">
+        <label class="muted">
+          <input type="checkbox" name="aup" required/>
+          I agree to the Acceptable Use Policy and acknowledge that all access is logged.
+        </label>
+      </div>
+
+      <input type="hidden" name="csrf" value="<!-- server will inject real token -->"/>
+
+      <div class="inline" style="margin-top:14px;">
+        <button type="submit" class="btn primary">Submit Request</button>
+        <a href="https://madsundar.com/" class="btn">Back to Home</a>
+      </div>
+
+      <p class="tiny muted" style="margin-top:10px;">
+        After submitting, you'll receive a confirmation email. If you don't see it, check your spam folder.
+      </p>
+    </form>
+
+    <aside class="card">
+      <h3>What Happens Next?</h3>
+      <p class="muted">
+        • Your request is queued for review.<br>
+        • If we need more info, we'll email you from a verified address.<br>
+        • Approved requests receive a one-time sign-in link that expires after use.
+      </p>
+
+      <div class="divider">Tips</div>
+      <p class="tiny">
+        • Use a professional email address if possible.<br>
+        • Be specific about the materials you need and your deadline.<br>
+        • Confidential areas may require identity verification.
+      </p>
+
+      <div class="divider">Support</div>
+      <p class="tiny">
+        Questions? <a href="mailto:contact@madsundar.com">contact@madsundar.com</a><br>
+        Status page: <a href="https://madsundar.com/squirrels/request/status/">/status</a>
+      </p>
+    </aside>
+  </section>
+
+  <section class="wrap" aria-label="legal">
+    <div class="card tiny">
+      <strong>Notice:</strong> Unauthorized access is prohibited. Requests and IP addresses may be logged for security.
+    </div>
+  </section>
+{% endblock %}

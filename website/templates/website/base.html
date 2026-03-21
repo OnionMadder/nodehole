@@ -1,0 +1,68 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="x-ua-compatible" content="ie=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}Mad Sundar LLC{% endblock %}</title>
+    <meta name="description" content="{% block meta_description %}Custom websites and SEO for small businesses.{% endblock %}">
+    <link rel="apple-touch-icon" sizes="180x180" href="{% static 'assets/favi/apple-touch-icon.png' %}">
+    <link rel="icon" type="image/png" sizes="32x32" href="{% static 'assets/favi/favicon-32x32.png' %}">
+    <link rel="icon" type="image/png" sizes="16x16" href="{% static 'assets/favi/favicon-16x16.png' %}">
+    <link rel="manifest" href="{% static 'assets/favi/site.webmanifest' %}">
+    <link rel="stylesheet" href="{% static 'css/squirrels.css' %}">
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "Organization",
+          "name": "Mad Sundar LLC",
+          "url": "{{ request.scheme }}://{{ request.get_host }}/",
+          "logo": "{% static 'assets/images/logo.jpg' %}"
+        }
+      ]
+    }
+    </script>
+</head>
+
+<body>
+
+<header>
+  <div class="wrap nav-container">
+    <div class="nav-top">
+      <a class="brand" href="{% url 'home' %}" aria-label="Mad Sundar Home">
+        <img src="{% static 'assets/images/logo.jpg' %}" alt="Logo" class="logo" width="42" height="42" fetchpriority="high">
+      </a>
+      
+      <nav class="menu" aria-label="Site Navigation">
+        <a href="{% url 'services' %}">Services</a>
+        <a href="{% url 'portfolio' %}">Portfolio</a>
+        <a href="{% url 'wcag_compliance' %}">WCAG Compliance</a>
+        <a href="{% url 'squirrels' %}" aria-current="page">User Portal</a>
+      </nav>
+    </div>
+
+    <a class="review-banner" href="{% url 'reviews' %}" aria-label="See all reviews">
+      <span class="review-quote" id="review-quote">"The site is not broken — it is performing system theater at a high level."</span>
+      <span class="review-meta" id="review-meta">— Systems Analyst (Vibes Dept.)</span>
+    </a>
+  </div>
+</header>
+
+<main id="main">
+    {% block content %}
+    {% endblock %}
+</main>
+
+<script src="{% static 'js/review-banner.js' %}" defer></script>
+<script src="{% static 'js/dropdown-login.js' %}" defer></script>
+<script src="{% static 'js/squirrels-banner.js' %}" defer></script> 
+
+<script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+</script>
+  
+</body>
+</html>

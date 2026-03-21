@@ -1,0 +1,81 @@
+{% extends "website/base.html" %}
+
+{% block title %}About | Mad Sundar LLC{% endblock %}
+
+{% block content %}
+<main id="main" class="wrap" role="main">
+
+  <section class="wrap hero auth-hero" aria-labelledby="auth-title">
+    <h1 id="auth-title" class="glitch" data-text="Secure Sign-In">Secure Sign-In</h1>
+    <p class="muted">Restricted area. Authorized users only. All access attempts are logged.</p>
+    <div class="badges">
+      <span class="badge">Session: <span class="code" id="sess">{{ request.session.session_key|default:"NEW_SESSION" }}</span></span>
+      <span class="badge">CSRF: <span class="code" id="csrf">VALIDATED</span></span>
+      <span class="badge">TLS OK</span>
+    </div>
+  </section>
+
+  <section class="wrap auth-grid" aria-label="authentication">
+  
+    <form id="login" class="card" method="POST" autocomplete="off">
+      {% csrf_token %}
+      <h3>Account</h3>
+      
+      <div class="field">
+        <label for="username">Email</label>
+        <input class="input" id="username" name="username" type="text" placeholder="you@example.com" required/>
+      </div>
+
+      <div class="field">
+        <label for="password" class="inline">
+          <span>Password</span>
+          <button type="button" class="btn" id="toggle">Show</button>
+        </label>
+        <input class="input" id="password" name="password" type="password" required/>
+        <div class="caps" id="caps">Caps Lock is ON</div>
+        <div class="strength" aria-hidden="true"><i id="bar"></i></div>
+      </div>
+
+      <div class="inline">
+        <label class="muted"><input type="checkbox" id="remember"/> Remember this device</label>
+        <a href="#" class="muted">Forgot password?</a>
+      </div>
+
+      <div class="divider">Authentication</div>
+
+      <div class="status" role="status" aria-live="polite">
+        <div class="spinner" id="spin"></div>
+        <span id="statusText">Idle</span><span class="progress-dots" id="dots"></span>
+      </div>
+
+      <div class="keyline tiny">
+        By continuing you agree to monitoring and the <a href="#">Acceptable Use Policy</a>.
+      </div>
+
+      <div class="inline" style="margin-top:14px;">
+        <button type="submit" class="btn primary" id="submit">Log In</button>
+        <button type="button" class="btn" id="alt">Use One-Time Code</button>
+      </div>
+    </form>
+
+    <aside class="card" aria-label="second factor">
+      <h3>Second-Factor Ready</h3>
+      <p class="muted">If prompted, check your authenticator app or use backup code.</p>
+      <div class="qr" id="qr">Authenticator QR • Provisioned</div>
+      <div class="divider">Session Notices</div>
+      <p class="tiny">
+        • Device fingerprint recorded<br>
+        • GeoIP variance: <span class="code" id="geo">±12mi</span><br>
+        • Last sign-in: <span class="code" id="last">NONE_RECORDED</span>
+      </p>
+      <div class="divider">Tips</div>
+      <p class="tiny">For security, we sometimes delay sign-in by a few seconds while we negotiate keys and verify device trust.</p>
+    </aside>
+  </section>
+
+  <section class="wrap" aria-label="legal">
+    <div class="card tiny">
+      <strong>Warning:</strong> Unauthorized access is prohibited. Activity may be shared with system administrators.
+    </div>
+  </section>
+{% endblock %}

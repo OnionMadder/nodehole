@@ -1,0 +1,39 @@
+{% extends "website/base.html" %}
+
+{% block title %}About | Mad Sundar LLC{% endblock %}
+
+{% block content %}
+<main id="main" class="wrap" role="main">
+
+<section class="wrap hero auth-hero" aria-labelledby="submit-title">
+    <h1 id="submit-title" class="glitch" data-text="Request Received">Request Received</h1>
+    <p class="muted">Your application for access has been logged and queued for review.</p>
+    <div class="badges">
+      <span class="badge">Status: Pending Review</span>
+      <span class="badge">Reference: <span class="code" id="ref-id">MS-77X-B2</span></span>
+    </div>
+  </section>
+
+  <section class="wrap grid" aria-label="Submission details">
+    <div class="card">
+      <h3>Next Steps</h3>
+      <p>A confirmation email has been dispatched to the address provided. Please check your inbox (and spam folder) to verify your email identity.</p>
+      <div class="divider">Timeline</div>
+      <p class="tiny">Standard turnaround is 1-3 business days. If you requested <strong>Expedited</strong> processing, a technician will prioritize your verification.</p>
+    </div>
+
+    <aside class="card">
+      <h3>Tracking Your Request</h3>
+      <p class="muted">You can check the real-time status of your request using your Reference ID on our status portal.</p>
+      <a href="https://madsundar.com/squirrels/request/status/" class="btn primary">Go to Status Portal</a>
+      <div class="divider">Safety Notice</div>
+      <p class="tiny">Mad Sundar LLC will never ask for your password via email. All official communication will originate from <code>@madsundar.com</code>.</p>
+    </aside>
+  </section>
+
+  <section class="wrap" aria-label="legal">
+    <div class="card tiny">
+      <strong>Note:</strong> Closing this window will not cancel your request. Your IP and timestamp have been associated with Reference <span class="code">MS-77X-B2</span>.
+    </div>
+  </section>
+{% endblock %}

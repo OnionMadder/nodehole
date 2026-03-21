@@ -1,0 +1,51 @@
+{% extends "website/base.html" %}
+
+{% block title %}About | Mad Sundar LLC{% endblock %}
+
+{% block content %}
+<section id="about" class="grid" aria-label="About Mad Sundar">
+  <article class="card" style="grid-column: 1 / -1;">
+    <h3>About Mad Sundar</h3>
+
+    <p>
+      <strong>Mad Sundar LLC</strong> is a one-person technical studio run by Kellye "Onion Madder" Strickland. 
+      I build high-performance, WCAG-compliant websites for small businesses, artists, and public-interest 
+      projects that need to look sharp and work flawlessly under pressure.
+    </p>
+
+    <p>
+      Every site is built from scratch. No templates, no drag-and-drop builders, and no generic theme 
+      bloat—just clean semantic HTML, deliberate design choices, and a layout that matches your specific 
+      voice and brand goals.
+    </p>
+
+    <p>
+      My background spans creative technology, indie game design, and legal-tech documentation. That mix 
+      means your site isn't just a visual asset—it's an accessible, fast, and navigable infrastructure 
+      structured to hold up when users are skimming on their phones at 2 AM.
+    </p>
+
+    <h4>What I Do</h4>
+    <p>
+      Based in Tempe, Arizona, and working with clients across the U.S., I specialize in:
+    </p>
+    <ul style="margin: 1rem 0; padding-left: 1.2rem; color: var(--muted); font-size: 0.95rem;">
+      <li><strong>Custom Development:</strong> Unique, hand-coded sites designed for brand growth.</li>
+      <li><strong>WCAG & Accessibility:</strong> Inclusivity-first builds that meet modern legal and usability standards.</li>
+      <li><strong>SEO & Performance:</strong> Deep technical tuning, metadata structuring, and speed optimization.</li>
+      <li><strong>Investigative Infrastructure:</strong> Hosting and frameworks for OSINT-driven archives and digital watchdog work.</li>
+    </ul>
+
+    <p>
+      The goal is simple: build websites that genuinely pull their weight. Whether you need a 
+      refined portfolio, a custom storefront, or a high-traffic public archive, I provide clear 
+      communication and hands-on technical support from first sketch to launch.
+    </p>
+
+    <div class="cta" style="margin-top: 2rem;">
+      <a class="btn primary" href="{% url 'start' %}">Start Your Project</a>
+      <a class="btn secondary" href="mailto:contact@madsundar.com">Email Me Directly</a>
+    </div>
+  </article>
+</section>
+{% endblock %}
