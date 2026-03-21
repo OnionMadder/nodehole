@@ -5,7 +5,18 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 
 SECRET_KEY = 'django-insecure-^lse7-qr4zlke4!#13hk1+1v+6pq0($z#y&%act30s_gwt+skn'
 DEBUG = True
-ALLOWED_HOSTS = ['127.0.0.1', 'localhost', 'madsundar-live.onrender.com']
+ALLOWED_HOSTS = [
+    'madsundar.com',
+    'www.madsundar.com',
+    'madsundar-live.onrender.com',
+    'localhost',
+    '127.0.0.1'
+]
+
+CSRF_TRUSTED_ORIGINS = [
+    'https://madsundar.com',
+    'https://www.madsundar.com'
+]
 
 # Application definition
 INSTALLED_APPS = [
