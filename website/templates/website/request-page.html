@@ -1,10 +1,14 @@
 {% extends "website/base.html" %}
+{% load static %}
 
-{% block title %}About | Mad Sundar LLC{% endblock %}
+{% block title %}Access Denied | Mad Sundar LLC{% endblock %}
+
+{% block extra_css %}
+    <link rel="stylesheet" href="{% static 'css/squirrels.css' %}">
+{% endblock %}
 
 {% block content %}
-<main id="main" class="wrap" role="main">
-
+<main class="wrap" role="main">
   <section class="wrap hero auth-hero" aria-labelledby="request-title">
     <h1 id="request-title">Request Access</h1>
     <p class="muted">Fill out this short form to request access to the restricted area. We’ll review and notify you by email.</p>
@@ -115,4 +119,8 @@
       <strong>Notice:</strong> Unauthorized access is prohibited. Requests and IP addresses may be logged for security.
     </div>
   </section>
+{% endblock %}
+
+{% block extra_scripts %}
+    <script src="{% static 'js/squirrels-banner.js' %}" defer></script>
 {% endblock %}

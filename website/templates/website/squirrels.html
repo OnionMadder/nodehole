@@ -1,12 +1,17 @@
 {% extends "website/base.html" %}
+{% load static %}
 
-{% block title %}About | Mad Sundar LLC{% endblock %}
+{% block title %}Access Denied | Mad Sundar LLC{% endblock %}
 
-{% block content %}main" class="wrap" role="main">
+{% block extra_css %}
+    <link rel="stylesheet" href="{% static 'css/squirrels.css' %}">
+{% endblock %}
 
+{% block content %}
+<main class="wrap" role="main">
     <section class="wrap hero auth-hero" aria-labelledby="auth-title">
-       <h1 id="auth-title" class="glitch" data-text="Access Denied">Access Denied</h1>
-      <p>You are not authorized to view this page</p>
+        <h1 id="auth-title" class="glitch" data-text="Access Denied">Access Denied</h1>
+        <p>You are not authorized to view this page</p>
     </section>
 
     <section class="wrap grid">
@@ -20,7 +25,12 @@
       </div>
       <div class="card">
         <h3>Next Steps</h3>
-        <p><a href="https://madsundar.com/squirrels/request/">Request Access</a> or return to the <a href="https://madsundar.com/">homepage</a>.</p>
+        <p><a href="{% url 'home' %}">Return to the homepage</a>.</p>
       </div>
     </section>
+</main>
+{% endblock %}
+
+{% block extra_scripts %}
+    <script src="{% static 'js/squirrels-banner.js' %}" defer></script>
 {% endblock %}

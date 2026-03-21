@@ -1,10 +1,14 @@
 {% extends "website/base.html" %}
+{% load static %}
 
-{% block title %}About | Mad Sundar LLC{% endblock %}
+{% block title %}Access Denied | Mad Sundar LLC{% endblock %}
+
+{% block extra_css %}
+    <link rel="stylesheet" href="{% static 'css/squirrels.css' %}">
+{% endblock %}
 
 {% block content %}
-<main id="main" class="wrap" role="main">
-
+<main class="wrap" role="main">
 <section class="wrap hero auth-hero" aria-labelledby="submit-title">
     <h1 id="submit-title" class="glitch" data-text="Request Received">Request Received</h1>
     <p class="muted">Your application for access has been logged and queued for review.</p>
@@ -36,4 +40,8 @@
       <strong>Note:</strong> Closing this window will not cancel your request. Your IP and timestamp have been associated with Reference <span class="code">MS-77X-B2</span>.
     </div>
   </section>
+{% endblock %}
+
+{% block extra_scripts %}
+    <script src="{% static 'js/squirrels-banner.js' %}" defer></script>
 {% endblock %}

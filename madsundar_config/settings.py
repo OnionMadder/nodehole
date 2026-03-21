@@ -8,7 +8,7 @@ DEBUG = True
 ALLOWED_HOSTS = [
     'madsundar.com',
     'www.madsundar.com',
-    'madsundar-live.onrender.com',
+    'madsundar.onrender.com',
     'localhost',
     '127.0.0.1'
 ]

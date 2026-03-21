@@ -1,10 +1,14 @@
 {% extends "website/base.html" %}
+{% load static %}
 
-{% block title %}About | Mad Sundar LLC{% endblock %}
+{% block title %}Access Denied | Mad Sundar LLC{% endblock %}
+
+{% block extra_css %}
+    <link rel="stylesheet" href="{% static 'css/squirrels.css' %}">
+{% endblock %}
 
 {% block content %}
-<main id="main" class="wrap" role="main">
-
+<main class="wrap" role="main">
   <section class="wrap hero auth-hero" aria-labelledby="auth-title">
     <h1 id="auth-title" class="glitch" data-text="Secure Sign-In">Secure Sign-In</h1>
     <p class="muted">Restricted area. Authorized users only. All access attempts are logged.</p>
@@ -78,4 +82,8 @@
       <strong>Warning:</strong> Unauthorized access is prohibited. Activity may be shared with system administrators.
     </div>
   </section>
+{% endblock %}
+
+{% block extra_scripts %}
+    <script src="{% static 'js/squirrels-banner.js' %}" defer></script>
 {% endblock %}

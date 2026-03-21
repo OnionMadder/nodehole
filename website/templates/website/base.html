@@ -11,7 +11,7 @@
     <link rel="icon" type="image/png" sizes="32x32" href="{% static 'assets/favi/favicon-32x32.png' %}">
     <link rel="icon" type="image/png" sizes="16x16" href="{% static 'assets/favi/favicon-16x16.png' %}">
     <link rel="manifest" href="{% static 'assets/favi/site.webmanifest' %}">
-    <link rel="stylesheet" href="{% static 'css/squirrels.css' %}">
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -57,12 +57,14 @@
 </main>
 
 <script src="{% static 'js/review-banner.js' %}" defer></script>
-<script src="{% static 'js/dropdown-login.js' %}" defer></script>
-<script src="{% static 'js/squirrels-banner.js' %}" defer></script> 
+
+{% block extra_scripts %}{% endblock %}
 
 <script>
-    document.getElementById("year").textContent = new Date().getFullYear();
+    const yearEl = document.getElementById("year");
+    if (yearEl) {
+        yearEl.textContent = new Date().getFullYear();
+    }
 </script>
-  
 </body>
 </html>
